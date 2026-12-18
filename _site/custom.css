@@ -242,6 +242,94 @@ button:focus-visible {
   gap: 1rem;
 }
 
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.skill-card {
+  display: flex;
+  min-height: 270px;
+  flex-direction: column;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.skill-card--featured {
+  border-color: #42668e;
+  background: linear-gradient(145deg, #19334f, #121e2e 75%);
+}
+
+.skill-card__number {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.skill-card__label {
+  margin: 1.4rem 0 0.25rem;
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.skill-card h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+.skill-card > p:not(.skill-card__label) {
+  margin: 0.65rem 0 1.2rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.skill-card .tag-list {
+  margin-top: auto;
+}
+
+.skills-more {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.55fr) minmax(0, 1.8fr);
+  align-items: start;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  padding: 1.4rem 1.5rem;
+  border: 1px solid var(--line);
+  background: rgb(18 30 46 / 55%);
+}
+
+.skills-more h3 {
+  margin: 0.2rem 0 0;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.skill-chips span {
+  padding: 0.32rem 0.7rem;
+  border: 1px solid #314761;
+  border-radius: 2px;
+  background: #15263a;
+  color: #c1d5eb;
+  font-size: 0.75rem;
+}
+
 .roulette {
   display: grid;
   grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.4fr);
@@ -929,8 +1017,19 @@ button:focus-visible {
   }
 
   .project-grid,
-  .about-section {
+  .about-section,
+  .skill-grid {
     grid-template-columns: 1fr;
+  }
+
+  .skill-card {
+    min-height: 230px;
+  }
+
+  .skills-more {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    padding: 1.2rem;
   }
 
   .roulette,

@@ -9,6 +9,7 @@ lang: ca
   <a class="site-nav__brand" href="/">AG<span>.</span></a>
   <div class="site-nav__links">
     <a href="/#projectes">Projectes</a>
+    <a href="/#skills">Skills</a>
     <a href="/#sobre-mi">Sobre mi</a>
     <a href="/#contacte">Contacte</a>
   </div>
