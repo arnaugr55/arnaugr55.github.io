@@ -1,0 +1,8 @@
+header {
+    background-color: orange !important;
+}
+
+/* Optionally, change the title text color for better contrast */
+header .site-title {
+    color: white !important; /* Make title text white */
+}

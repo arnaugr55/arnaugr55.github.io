@@ -1,82 +1,89 @@
-# Simulació UCL
+---
+title: Simulació de la Champions | Arnau Garriga Riba
+lang: ca
+---
 
-<div class="tabs">
-  <ul>
-    <li><a href="../">Inicio</a></li>
-    <li><a href="/Strava/">Strava Project</a></li>
-    <li><a href="/Simulació UCL/">Simulació UCL</a></li>
-    <li><a href="/Flags_Similarity/">Flags Similarity</a></li>
-	<li><a href="/Xapes/">Xapes</a></li>
-    <li><a href="/Wordle_Solver/">Wordle</a></li>
-    <li><a href="/Puzzle_Solver/">Puzzle</a></li>
-  </ul>
+<link rel="stylesheet" href="/custom.css">
+
+<nav class="site-nav project-nav" aria-label="Navegació principal">
+  <a class="site-nav__brand" href="/">AG<span>.</span></a>
+  <div class="site-nav__links">
+    <a href="/#projectes">Projectes</a>
+    <a href="/#sobre-mi">Sobre mi</a>
+    <a href="/#contacte">Contacte</a>
+  </div>
+</nav>
+
+<div class="portfolio project-page">
+  <header class="project-hero">
+    <a class="project-back-link" href="/#projectes">← Tots els projectes</a>
+    <p class="eyebrow">02 · Simulació · Esports</p>
+    <h1>Simulació de la Champions</h1>
+    <p class="project-hero__intro">Una simulació en Python de la Champions League: des del sorteig de la fase de lliga fins a la final, amb classificacions, eliminatòries i simulacions a gran escala.</p>
+    <div class="hero__actions">
+      <a class="button button--primary" href="https://github.com/arnaugr55/Simulacio_UCL">Veure el codi <span aria-hidden="true">↗</span></a>
+      <a class="button button--text" href="#desenvolupament">Explora el projecte <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="project-meta"><span>Publicat el 30 d’agost de 2025</span><span>Python · Flask · Simulació</span></div>
+  </header>
+
+  <article class="project-content" id="desenvolupament">
+    <p>El projecte simula el desenvolupament complet de la Champions League, des de la definició dels 144 partits de la fase de lliga fins a la final. També permet executar moltes simulacions consecutives i exportar-ne els resultats a un CSV.</p>
+
+    <h2>Codi i estructura</h2>
+    <ul>
+      <li><strong>main.py</strong> orquestra el procés i demana les opcions de simulació, com ara el nombre d’iteracions o si es vol reutilitzar una fase de lliga ja generada.</li>
+      <li><strong>funcions.py</strong> conté les funcions principals per generar la fase de lliga, simular partits i crear les classificacions i els resultats en HTML.</li>
+    </ul>
+    <p>Les preguntes inicials permeten configurar la simulació i evitar de repetir processos que poden trigar força estona.</p>
+
+    <h2>Fase de lliga</h2>
+      <p>La generació del calendari es fa en diverses etapes:</p>
+      <ol>
+        <li><strong>validem_sorteig_fase_lliga()</strong> repeteix el sorteig fins que s’han assignat tots els enfrontaments de la fase de lliga.</li>
+        <li><strong>sorteig_fase_lliga()</strong> assigna vuit rivals a cada equip, respectant els límits d’equips del mateix bombo i de la mateixa lliga. Si no pot completar un sorteig, es torna a començar.</li>
+        <li><strong>definim_local_visitant()</strong> converteix la matriu d’enfrontaments en els 144 partits i reparteix equitativament els partits de local i visitant.</li>
+        <li><strong>assignar_jornades()</strong> distribueix els partits en vuit jornades.</li>
+      </ol>
+      <p>La funció <strong>fase_lliga_imatge()</strong> crea les imatges dels quatre bombos amb els rivals de cada equip. Com que generar un sorteig pot trigar, també es pot reutilitzar una fase de lliga ja preparada.</p>
+    <figure class="project-figure project-figure--compact">
+      <img src="/Simulació%20UCL/resources/fase_lliga_POT1.png" alt="Rivals assignats als equips del primer bombo de la fase de lliga" loading="lazy">
+      <figcaption>Exemple dels enfrontaments assignats als equips del primer bombo.</figcaption>
+    </figure>
+
+    <h3>Simular partits i classificació</h3>
+      <p>La funció <strong>partit()</strong> simula cada encontre a partir dels punts de poder de cada equip, basats en les valoracions del FC25. Per exemple, si el PSG té 83 punts i el Benfica 79, l’avantatge de camp suma 2 punts a l’equip local i en resta 1 al visitant.</p>
+      <p>Amb els valors ajustats es calcula la probabilitat de victòria mitjançant la fórmula <code>poder_1^elevat / (poder_1^elevat + poder_2^elevat)</code>. L’exponent varia segons la ronda; a la fase de lliga és 15. El model reserva una probabilitat d’empat que disminueix quan augmenta la diferència entre els equips.</p>
+      <p>També s’hi apliquen ajustos específics: per exemple, l’avantatge local del Bodo/Glimt i una reducció dels punts de poder dels equips ja classificats a la setena jornada, que poden jugar la vuitena amb suplents.</p>
+      <p><strong>fase_lliga()</strong> simula els partits jornada a jornada i actualitza la classificació. <strong>html_results_fase_lliga()</strong> genera els resultats de cada jornada i <strong>html_table_fase_lliga()</strong> mostra la classificació i les zones de classificació. En acabar, <strong>desempat()</strong> resol els empats a punts.</p>
+    <figure class="project-figure">
+      <img src="/Simulació%20UCL/resources/resultats_jornada.png" alt="Resultats dels partits d'una jornada de la Champions simulada" loading="lazy">
+      <figcaption>Resultats d’una jornada simulada.</figcaption>
+    </figure>
+    <figure class="project-figure project-figure--compact">
+      <img src="/Simulació%20UCL/resources/classificacio_final.png" alt="Classificació final de la fase de lliga simulada" loading="lazy">
+      <figcaption>Classificació de la fase de lliga.</figcaption>
+    </figure>
+
+    <h2>Playoffs i eliminatòries</h2>
+    <p><strong>determinar_classificat()</strong> simula els partits d’anada i tornada de cada eliminatòria i, si el marcador global acaba empatat, resol el desempat. <strong>update_results()</strong> desa fins on ha arribat cada equip. <strong>genera_imatge_brackets_final()</strong> actualitza la imatge del bracket a mesura que s’avança de ronda, i <strong>bracket_phase()</strong> orquestra les eliminatòries fins a la final.</p>
+    <figure class="project-figure">
+      <img src="/Simulació%20UCL/resources/resultats_playoffs.png" alt="Resultats de les rondes eliminatòries de la Champions simulada" loading="lazy">
+      <figcaption>Exemple de resultats dels playoffs.</figcaption>
+    </figure>
+    <figure class="project-figure">
+      <img src="/Simulació%20UCL/resources/bracket_final.png" alt="Bracket de la fase eliminatòria de la Champions simulada" loading="lazy">
+      <figcaption>Bracket de les rondes eliminatòries fins a la final.</figcaption>
+    </figure>
+
+    <h2>Resultats de 10.000 simulacions</h2>
+    <p>El projecte pot executar simulacions repetides i guardar en un CSV els resultats de cada equip: quantes vegades guanya la Champions o arriba a la final, a les semifinals i a altres rondes. A continuació es poden consultar els resultats d’un exemple de 10.000 simulacions de la temporada 2025/26.</p>
+    <div class="project-embed project-embed--tall">
+      <iframe src="/Simulació%20UCL/resources/Equips_resultats_10000x.html" title="Resultats de 10.000 simulacions de la Champions League" loading="lazy"></iframe>
+    </div>
+
+    <p class="project-callout">Consulta el codi i els detalls de la implementació al <a href="https://github.com/arnaugr55/Simulacio_UCL">repositori del projecte a GitHub ↗</a>.</p>
+  </article>
+
+  <footer class="project-footer"><a href="/#projectes">← Torna als projectes</a><a href="/Flags_Similarity/">Següent projecte: Flags Similarity →</a></footer>
 </div>
-<link rel="stylesheet" href="/custom.css"><br>
-
-**Publicación**: 30/08/2025<br>
---> **Link Repositorio Github** ([https://github.com/arnaugr55/Strava_project](https://github.com/arnaugr55/Simulacio_UCL))<br>
-
-Proyecto Python que simula el desarrollo de la Champions League. Desde la definición de los 144 partidos de la Fase Liga hasta la final.
-
-
-***Código***<br>
-1. **main.py**: Código que se ejecuta y que orquesta todo el flujo. Va llamando a las funciones de funcions.py en orden y les va entrando los parámetros y variables que toquen según lo que indique el usuario. Como digo, al ejecutarlo se le harán unas pocas preguntas por pantalla al usuario que este debe responder. Son preguntas del estilo: *¿cuántas iteraciones quieres?, quieres coger una fase liga ya generada?...*
-2. **funcions.py**: Es donde está todo el grueso. Está compuesta por funciones, cada una con un propósito distinto. (ej: hacer la fase liga, simular partidos, generar el html de la clasificación...)
-
-Los scripts se encuentran en el github del proyecto. Ahí están comentados paso a paso.
-
-<br>***Desarrollo de una UCL***<br>
-
-Generación de la Fase Liga:
-1. **validem_sorteig_fase_lliga()**: Llama a *sorteig_fase_lliga()* hasta que esta función le devuelva una fase liga completa. Tras esto, se guarda la fase de liga como *enfrontaments_matriu_AAAAAAAAAA*. Donde AAAAAAAAAA son 10 cifras o letras aleatorias.
-2. **sorteig_fase_lliga()**: Itera equipo a equipo y le va metiendo los 8 rivales. Los va guardando en una matriz 36x36. En cuanto ve que a un equipo no le puede meter más rivales (ya sea por +2 rivales misma liga o +2 rivales mismo bombo), sale de la función, por mucho que la fase liga esté incompleta. Aun así, como *validem_sorteig_fase_lliga()* verá que no está completa, la volverá a llamar empezando de nuevo... y así hasta que se consigan los 144 enfrentamientos.
-3. **definim_local_visitant()**: Convierte la matriz de partidos en pandas dataset con los 144 partidos. Luego para cada equipo, le da 4 partidos como local y 4 como visitante. Tras esto, ordena los partido para meter delante al equipo local (ej: PSV vs PSG, el local será el PSV)
-4. **fase_lliga_imatge()**: Se muestran 4 imágenes. Cada una de ellas son los 9 equipos de cada bombo, con sus 8 respectivos rivales.
-5. **assignar_jornades()**: Añade, para cada partido, la jornada en la que se jugará (de 1 a 8).
----> Las funciones 1, 2, 3 y 5 suelen tardar bastante, por lo que tenemos la posibilidad de coger una fase liga ya pre generada, evitando así, que se llame a estas funciones.
-   
-<div style="text-align: center;">
-  <img src="https://arnaugr55.github.io/Simulació UCL/resources/fase_lliga_POT1.png" alt="Se muestra la fase liga" width="400">
-</div><br/>
-
-
-Simulación de la Fase Liga:
-1. **fase_lliga()**: Función que simula la fase liga. Va iterando jornada a jornada, simulando los partidos y actualizando la clasificación.
-2. **partit()**: Función que simula 1 partido y da una victoria local, una victoria visitante o un empate. *Como esta es la parte, quizás más interesante del código, os muestro cómo se simula un partido y cómo van las probabilidades.*
-     -  Los 36 equipos tienen unos "puntos de poder asociados". Estos puntos de poder son en la nota del equipo FC25.
-       - Entonces, como va, por ejemplo, si se enfrentan PSG (83 puntos de poder) y Benfica (79 puntos de poder)
-          1. Se tiene en cuenta el efecto campo. Al local se le suma +2 y al visitante -1. (PSG --> 85 y Benfica --> 78)
-		  2. Usamos la fórmula puntos_poder_1^elevat / (puntos_poder_1^elevat + puntos_poder_2^elevat) para calcular los porcentajes. "elevat" depende de la ronda, en la fase liga elevat = 15. 85^15 / (85^15 + 78^15) = 78% --> PSG y 22% --> Benfica
-		  3. A esta fórmula le falta el empate. Cuanto mayor es la diferencia entre los equipos, menor es la probabilidad de empate. En este caso, al estar entre un rango de 20% a 30%, la probabilidad de empate será del 0.14. Entonces (PSG --> 67.1%, Benfica --> 18.9%, empate --> 14%)
-		  4. Simulamos el partido usando estos porcentajes calculados.
-	- También hay variables que se tienen en cuenta, como que el Bodo/Glimt en local tiene más ventaja, o que los equipos ya clasificados en la 7a jornada, jugarán la 8a con suplentes (por lo que se les bajan sus puntos de poder)... Estos están explicados en el código.
-4. **html_results_fase_lliga()**: Crea y muestra un HTML con los resultados de los 18 partidos de cada jornada. Se llama también en los playoffs, para ver que equipos pasan a octavos.
-5. **html_table_fase_lliga()**: Crea y muestra un HTML con la clasificación de la fase liga tras cada jornada. Muestra las zonas de clasificación directa, playoffs y eliminación en colores distintos.
-6. **desempat()**: Se encarga de, cuando han finalizado las 8 jornadas, desempatar a los equipos que tienen los mismos puntos.
-
-<div style="text-align: center;">
-  <img src="https://arnaugr55.github.io/Simulació UCL/resources/resultats_jornada.png" alt="Se muestran los resultados de la jornada." width="700">
-</div><br/>
-<div style="text-align: center;">
-  <img src="https://arnaugr55.github.io/Simulació UCL/resources/classificacio_final.png" alt="Se muestra la clasificación en la fase liga" width="400">
-</div><br/>
-
-
-Playoffs y rondas eliminatorias:
-1. **determinar_classificat()**: Llama 2 veces a *partit()*, simulando la ida y la vuelta de la eliminatoria. Si tras los 2 partidos los equipos quedan empatados, se llama a *desempat()*. Retorna el quipo que pasa la eliminatoria.
-2. **update_results()**: Actualiza el diccionario "arribat" que va guardando a qué ronda llega cada equipo.
-3. **genera_imatge_brackets_final()**: Va generando el bracket de octavos hasta la final. A cada clic, la imagen "avanza" simulándose un partido.
-4. **bracket_phase()**: Simula las rondas eliminatorias, llamando a *determinar_classificat()* para los partidos hasta llegar a la final, que llama a *partit()*.
-
-<div style="text-align: center;">
-  <img src="https://arnaugr55.github.io/Simulació UCL/resources/resultats_playoffs.png" alt="Se muestran los resultados de los playoffs." width="700">
-</div><br/>
-<div style="text-align: center;">
-  <img src="https://arnaugr55.github.io/Simulació UCL/resources/bracket_final.png" alt="Se muestra el bracket" width="800">
-</div><br/>
-
-
-***CSV con las simulaciones***<br>
-Tenemos la opción de hacer varias iteraciones y guardar los resultados de todos ellos en un csv. En este, se muestra, para cada uno de los 36 equipos, cuantas veces han ganado la Champions o han llegado a la final, o semi...<br>
-Este de aquí abajo es un ejemplo con 10.000 iteraciones para la UCL de la temporada 2025/26.
-<iframe src="https://arnaugr55.github.io/Simulació%20UCL/resources/Equips_resultats_10000x.html" width="100%" height="650px" style="border: none; overflow-x: auto;"> </iframe>
