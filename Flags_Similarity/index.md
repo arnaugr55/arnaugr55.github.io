@@ -11,7 +11,6 @@ lang: ca
     <a href="/#projectes">Projectes</a>
     <a href="/#skills">Skills</a>
     <a href="/#sobre-mi">Sobre mi</a>
-    <a href="/#contacte">Contacte</a>
   </div>
 </nav>
 

@@ -9,7 +9,6 @@
     <a href="#projectes">Projectes</a>
     <a href="#skills">Skills</a>
     <a href="#sobre-mi">Sobre mi</a>
-    <a href="#contacte">Contacte</a>
   </div>
 </nav>
 
@@ -152,7 +151,7 @@
         <p class="skill-card__label">Comunicació</p>
         <h3>Visualització de dades</h3>
         <p>Convertir resultats en dashboards, mapes i visualitzacions interactives i fàcils d’explorar.</p>
-        <div class="tag-list"><span>Power BI</span><span>Dashboards</span><span>Mapes</span></div>
+        <div class="tag-list"><span>Power BI</span><span>Folium</span><span>Matplotlib</span></div>
       </article>
     </div>
 
@@ -166,7 +165,7 @@
         <span>Excel</span>
         <span>Computer vision</span>
         <span>MATLAB</span>
-        <span>Jupyter Notebook</span>
+        <span>Processament de dades</span>
       </div>
     </div>
   </section>
